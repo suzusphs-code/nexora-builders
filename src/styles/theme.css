@@ -1,0 +1,11 @@
+:root{--bg:#F5F7FA;--fg:#101828;--muted:#475467;--surface:#fff;--line:#D5DAE3;--accent:#2B50FF;--accent-ink:#fff;--radius:2px;
+--a1:#2B50FF;--a2:#101828;--a3:#FFC53D;--a4:#E3E8F2;--a5:#7FD1AE;
+--font-display:'Bricolage Grotesque Variable',system-ui,sans-serif;--font-body:'Figtree Variable',system-ui,sans-serif;--display-weight:800;--brand-weight:800;--h1-track:-.035em}
+.hero h1{font-size:clamp(2.8rem,9vw,6.5rem);line-height:.95}
+.hero{padding-bottom:clamp(2rem,5vw,4rem)}
+.hero .art{border:3px solid var(--fg);box-shadow:10px 10px 0 var(--a3)}
+.card{border:2px solid var(--fg)}
+.tile .art{border:2px solid var(--fg)}
+.band{--band-bg:var(--fg);--band-fg:#fff}
+.band .btn{background:var(--a3);border-color:var(--a3);color:var(--fg)}
+thead th{background:var(--accent);color:#fff}
