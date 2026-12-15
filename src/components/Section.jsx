@@ -21,8 +21,13 @@ function Hero({ d }) {
     <section className={`hero hero--${d.variant || 'split'}`}>
       <div className="container hero__grid">
         <div className="hero__copy">
-          <h1>{d.title}</h1>
+          <h1>
+            {d.accent && d.title.includes(d.accent)
+              ? <>{d.title.split(d.accent)[0]}<span className="hl">{d.accent}</span>{d.title.split(d.accent)[1]}</>
+              : d.title}
+          </h1>
           <p className="lead">{d.text}</p>
+          {d.sub && <p className="subline">{d.sub}</p>}
           <div className="actions">{d.cta?.map((c, i) => <Cta key={c.to + c.label} c={c} i={i} />)}</div>
           {d.facts && (
             <ul className="facts">
@@ -243,8 +248,7 @@ function FormSection({ d }) {
           {d.intro && <p className="intro">{d.intro}</p>}
           <p className="contact-lines">
             <a href={`mailto:${c.email}`}>{c.email}</a><br />
-            <a href={`tel:${c.phone.replace(/[^+\d]/g, '')}`}>{c.phone}</a><br />
-            {c.address}
+            <a href={`tel:${c.phone.replace(/[^+\d]/g, '')}`}>{c.phone}</a>{c.address && <><br />{c.address}</>}
           </p>
         </div>
         <Form data={d} />
@@ -253,7 +257,32 @@ function FormSection({ d }) {
   );
 }
 
-const MAP = { hero: Hero, cards: Cards, gallery: Gallery, menu: Menu, schedule: Schedule, pricing: Pricing, faq: Faq, process: Process, text: Text, hours: Hours, cta: Cta2, form: FormSection };
+const ICONS = {
+  code: <path d="M9 8l-5 4 5 4M15 8l5 4-5 4M13.5 5l-3 14" />,
+  bolt: <path d="M13 3L5 13h6l-1 8 8-11h-6z" />,
+  gem: <path d="M6 4h12l3 5-9 11L3 9zM3 9h18M9 4l-2 5 5 11 5-11-2-5" />,
+  support: <path d="M4 14v-2a8 8 0 0116 0v2M4 14h3v5H4zM17 14h3v5h-3zM20 19c0 1.5-2 2.5-5 2.5" />,
+};
+
+function Features({ d }) {
+  return (
+    <section className="features">
+      <div className="container">
+        <ul>
+          {d.items.map((it) => (
+            <li key={it.title}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[it.icon]}</svg>
+              <h3>{it.title}</h3>
+              <p>{it.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+const MAP = { features: Features, hero: Hero, cards: Cards, gallery: Gallery, menu: Menu, schedule: Schedule, pricing: Pricing, faq: Faq, process: Process, text: Text, hours: Hours, cta: Cta2, form: FormSection };
 
 export default function Section({ data }) {
   const C = MAP[data.type];

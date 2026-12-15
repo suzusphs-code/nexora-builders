@@ -1,5 +1,5 @@
 {
-  "name": "agency-portfolio",
+  "name": "nexora-agency",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -13,8 +13,8 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.28.0",
-    "@fontsource-variable/bricolage-grotesque": "^5.1.0",
-    "@fontsource-variable/figtree": "^5.1.0"
+    "@fontsource-variable/outfit": "^5.1.0",
+    "@fontsource-variable/manrope": "^5.1.0"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",

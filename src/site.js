@@ -6,59 +6,73 @@ const work = [
   { title: 'Harbour Books', meta: 'Retail · Concept', art: { kind: 'blocks', seed: 'harbour' } },
   { title: 'Lantern Yoga', meta: 'Wellness · Concept', art: { kind: 'blocks', seed: 'lantern' } },
 ];
+
 export default {
-  name: 'Fieldwork Studio',
-  tagline: 'Websites for local businesses',
-  footerNote: 'A two-person studio building fast, plain-spoken websites for shops, clinics and kitchens.',
-  contact: { email: 'hello@fieldwork.example', phone: '+91 98300 00000', address: 'Salt Lake, Kolkata 700091', hours: 'Mon–Fri, 10:00–18:00 IST' },
+  name: 'NEXORA',
+  brandParts: ['NE', 'X', 'ORA'],
+  brandSub: 'Digital Agency',
+  tagline: 'Build your digital future',
+  footerNote: 'Web design, development and digital experiences. Your vision. Our creation.',
+  demoNote: 'Project examples on this site are concept designs with sample content.',
+  contact: {
+    email: 'suzu.sphs@gmail.com',
+    phone: '+91 90629 80203',
+    hours: 'Message us any time. We reply as soon as we can.',
+  },
   form: {
     subject: 'New project enquiry', submit: 'Send enquiry',
-    successTitle: 'Enquiry sent', successText: 'Thanks. We reply within two working days.',
+    successTitle: 'Enquiry sent', successText: 'Thanks for getting in touch. We will reply soon.',
     fields: [
       { name: 'name', label: 'Your name', required: true, autoComplete: 'name' },
       { name: 'email', label: 'Email', type: 'email', required: true, autoComplete: 'email' },
-      { name: 'business', label: 'Business name' },
-      { name: 'budget', label: 'Budget range', type: 'select', required: true, options: ['Under ₹50,000', '₹50,000 – ₹1,50,000', 'Above ₹1,50,000', 'Not sure yet'] },
-      { name: 'message', label: 'What do you need?', type: 'textarea', wide: true, required: true },
+      { name: 'phone', label: 'Phone', type: 'tel', autoComplete: 'tel' },
+      { name: 'service', label: 'What do you need?', type: 'select', required: true, options: ['A new website', 'Redesign of my site', 'Landing page', 'Web application', 'Not sure yet'] },
+      { name: 'message', label: 'Tell us about your project', type: 'textarea', wide: true, required: true },
     ],
   },
   pages: [
     { path: '/', title: 'Home', nav: 'Home', sections: [
-      { type: 'hero', variant: 'split', title: 'We build websites that people can actually use.',
-        text: 'Fieldwork designs and builds small-business websites that load fast, read clearly on a phone and are easy to keep updated.',
-        cta: [{ label: 'See our work', to: '/work' }, { label: 'Start a project', to: '/contact' }],
-        art: { kind: 'blocks', seed: 'fieldwork-hero', label: 'Abstract block composition' } },
-      { type: 'cards', title: 'What we do', columns: 3, items: [
-        { title: 'Design', text: 'Layouts and type chosen for your customers, not copied from a template.' },
-        { title: 'Development', text: 'Static, fast pages with no monthly hosting bill.' },
-        { title: 'Care', text: 'Small fixes, content changes and a clear handover guide.' } ] },
-      { type: 'gallery', title: 'Recent concept work', intro: 'Sample sites we built to show what a finished project looks like.', items: work.slice(0, 3) },
-      { type: 'cta', title: 'Have a project in mind?', text: 'Tell us about your business and what you want the site to do.', to: '/contact', button: 'Send an enquiry' },
-    ] },
-    { path: '/work', title: 'Work', nav: 'Work', sections: [
-      { type: 'gallery', title: 'Work', intro: 'All projects below are concept sites with sample content.', items: work },
+      { type: 'hero', variant: 'split', title: 'Build your digital future.', accent: 'digital',
+        text: 'Nexora is a digital agency. We design and build fast, modern websites that help your business look sharp and win customers.',
+        sub: 'Web Design · Development · Digital Experiences',
+        cta: [{ label: 'Let’s build together', to: '/contact' }, { label: 'See our work', to: '/work' }],
+        art: { kind: 'browser', seed: 'nexora', label: 'A website shown on a desktop and a phone' } },
+      { type: 'features', items: [
+        { icon: 'code', title: 'Custom websites', text: 'Designed around your business, not a template.' },
+        { icon: 'bolt', title: 'Fast & responsive', text: 'Quick to load and easy to use on every screen.' },
+        { icon: 'gem', title: 'Modern designs', text: 'Clean, confident layouts that build trust.' },
+        { icon: 'support', title: 'Dedicated support', text: 'One team to ask when you need a change.' } ] },
+      { type: 'cards', title: 'What we build', columns: 3, items: [
+        { title: 'Business websites', meta: 'Websites', text: 'Clear, professional sites that explain what you do and make it easy to get in touch.' },
+        { title: 'Landing pages', meta: 'Campaigns', text: 'Focused single pages for an offer, event or launch, with forms that reach your inbox.' },
+        { title: 'Redesigns', meta: 'Refresh', text: 'We keep what works on your current site and rebuild the rest to look and perform better.' } ] },
+      { type: 'gallery', title: 'Recent concept work', intro: 'Sample websites we designed to show what a finished project looks like.', items: work.slice(0, 3) },
+      { type: 'cta', title: 'Your vision. Our creation.', text: 'Tell us what you want to build and we will take it from there.', to: '/contact', button: 'Let’s build together' },
     ] },
     { path: '/services', title: 'Services', nav: 'Services', sections: [
-      { type: 'cards', title: 'Services', columns: 2, items: [
-        { title: 'Brochure website', meta: '4–6 pages', text: 'Home, services, about and contact. Built to be found on Google and read on a phone.' },
-        { title: 'Menu, price list or class timetable', meta: 'For restaurants, gyms, clinics', text: 'The information customers look for first, laid out so they find it in seconds.' },
-        { title: 'Enquiry and booking forms', meta: 'No server needed', text: 'Forms connected to your inbox through a form service, so there is nothing to maintain.' },
-        { title: 'Refresh of an existing site', meta: 'Audit + rebuild', text: 'We review what you have, keep what works and rebuild the rest.' } ] },
+      { type: 'cards', title: 'Services', intro: 'Everything you need to get a great website online.', columns: 2, items: [
+        { title: 'Web design', meta: 'Design', text: 'Layouts, colour and type chosen for your customers and your brand.' },
+        { title: 'Web development', meta: 'Build', text: 'Fast, responsive sites built with modern tools and tested on real screens.' },
+        { title: 'Forms and enquiries', meta: 'Leads', text: 'Contact and booking forms that send straight to your email.' },
+        { title: 'Ongoing support', meta: 'Care', text: 'Content changes, fixes and advice after launch.' } ] },
       { type: 'process', title: 'How a project runs', steps: [
-        { title: 'Talk', text: 'A call to understand your customers and goals.' },
-        { title: 'Plan', text: 'Page list, content outline and a fixed quote.' },
-        { title: 'Build', text: 'Design and development with a preview link to review.' },
-        { title: 'Launch', text: 'We publish, test every page and hand over the files.' } ] },
+        { title: 'Discover', text: 'We learn about your business, customers and goals.' },
+        { title: 'Design', text: 'You see the look and layout before we build.' },
+        { title: 'Build', text: 'We develop the site and test it on phones and desktops.' },
+        { title: 'Launch', text: 'We publish it and stay on hand for changes.' } ] },
+    ] },
+    { path: '/work', title: 'Work', nav: 'Work', sections: [
+      { type: 'gallery', title: 'Work', intro: 'Concept projects with sample content, built to show our range.', items: work },
     ] },
     { path: '/about', title: 'About', nav: 'About', sections: [
-      { type: 'text', title: 'About Fieldwork', paragraphs: [
-        'Fieldwork is a small studio in Kolkata. We work with a handful of local businesses at a time so every project gets real attention.',
-        'We build static websites: no database, no plugins to patch, nothing that breaks overnight. That keeps running costs close to zero.',
-        'You always own your site. We hand over the full source and a short guide to editing it.' ] },
-      { type: 'hours', title: 'Studio hours', rows: [['Monday – Friday', '10:00 – 18:00'], ['Saturday', 'By appointment'], ['Sunday', 'Closed']] },
+      { type: 'text', title: 'About Nexora', paragraphs: [
+        'Nexora is a digital agency focused on web design, development and digital experiences.',
+        'We believe a good website should be fast, clear and easy to run. We keep our process simple and talk to you in plain language.',
+        'Whether you are launching something new or fixing a site that is not working, we would like to hear about it.' ] },
+      { type: 'cta', title: 'Let’s build something together.', to: '/contact', button: 'Start a project' },
     ] },
     { path: '/contact', title: 'Contact', nav: 'Contact', cta: true, sections: [
-      { type: 'form', title: 'Tell us about your project', intro: 'A few lines is enough. We will reply with questions or a call time.' },
+      { type: 'form', title: 'Let’s build together', intro: 'Share a few details about your project and we will reply by email or phone.' },
     ] },
   ],
 };

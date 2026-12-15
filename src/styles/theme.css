@@ -1,11 +1,57 @@
-:root{--bg:#F5F7FA;--fg:#101828;--muted:#475467;--surface:#fff;--line:#D5DAE3;--accent:#2B50FF;--accent-ink:#fff;--radius:2px;
---a1:#2B50FF;--a2:#101828;--a3:#FFC53D;--a4:#E3E8F2;--a5:#7FD1AE;
---font-display:'Bricolage Grotesque Variable',system-ui,sans-serif;--font-body:'Figtree Variable',system-ui,sans-serif;--display-weight:800;--brand-weight:800;--h1-track:-.035em}
-.hero h1{font-size:clamp(2.8rem,9vw,6.5rem);line-height:.95}
-.hero{padding-bottom:clamp(2rem,5vw,4rem)}
-.hero .art{border:3px solid var(--fg);box-shadow:10px 10px 0 var(--a3)}
-.card{border:2px solid var(--fg)}
-.tile .art{border:2px solid var(--fg)}
-.band{--band-bg:var(--fg);--band-fg:#fff}
-.band .btn{background:var(--a3);border-color:var(--a3);color:var(--fg)}
-thead th{background:var(--accent);color:#fff}
+:root{--bg:#050A17;--fg:#EEF3FF;--muted:#9AA8C7;--surface:#0B1328;--line:#1A2A52;--accent:#2F6BFF;--accent-ink:#fff;--accent-2:#6FA0FF;--radius:16px;--focus:#6FA0FF;--error:#FF9B9B;
+--a1:#2F6BFF;--a2:#143A9E;--a3:#FFFFFF;--a4:#0F1F46;--a5:#5B8CFF;
+--font-display:'Outfit Variable',system-ui,sans-serif;--font-body:'Manrope Variable',system-ui,sans-serif;--display-weight:700;--brand-weight:800;--h1-track:-.01em;--maxw:1200px}
+body{font-size:1.02rem}
+header.site{background:rgba(5,10,23,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.brand{display:flex;flex-direction:column;gap:.3rem;line-height:1;color:var(--fg)}
+.brand__word{display:inline-flex;align-items:baseline;font-size:1.65rem;font-weight:800;letter-spacing:.03em}
+.brand__word b{color:var(--accent-2)}
+.brand .dot{display:inline-block;width:.26em;height:.26em;border-radius:50%;background:var(--accent);margin-left:.1em}
+.brand small{font-size:.6rem;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--muted)}
+footer.site .brand{display:block}
+nav a{color:var(--muted);font-weight:600;font-size:.97rem}
+nav a:hover,nav a.active{color:var(--fg)}
+nav a.nav-cta{color:#fff;border-radius:999px;padding:.55rem 1.2rem;box-shadow:0 8px 24px -8px rgba(47,107,255,.8)}
+.menu-btn{border-color:var(--line)}
+
+.btn{border-radius:999px;padding:.85rem 1.6rem;box-shadow:0 10px 30px -10px rgba(47,107,255,.85)}
+.btn--ghost{background:transparent;border-color:var(--accent);color:var(--fg);box-shadow:none}
+.btn--ghost:hover{background:rgba(47,107,255,.14)}
+
+.hero{background:radial-gradient(900px 520px at 88% -8%,rgba(47,107,255,.32),transparent 62%),radial-gradient(600px 400px at -10% 110%,rgba(47,107,255,.14),transparent 60%)}
+.hero h1{text-transform:uppercase;font-weight:800;line-height:.98;font-size:clamp(2.5rem,6.4vw,4.9rem)}
+.hl{color:var(--accent-2)}
+.lead{color:var(--muted)}
+.subline{font-weight:700;color:var(--fg);margin-top:1.2rem}
+.hero .art{filter:drop-shadow(0 30px 60px rgba(47,107,255,.35))}
+
+.features{border-block:1px solid var(--line);background:rgba(11,19,40,.7)}
+.features ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.features li{padding:2rem 1.5rem;border-left:1px solid var(--line)}
+.features li:first-child{border-left:0;padding-left:0}
+.features svg{width:38px;height:38px;color:var(--accent-2);margin-bottom:1rem}
+.features h3{font-size:1.1rem;margin-bottom:.35rem}
+.features p{margin:0;color:var(--muted);font-size:.95rem}
+
+h2{text-transform:none}
+.card{background:linear-gradient(180deg,#0D1731,#0A1126);border-color:var(--line)}
+.card .meta{color:var(--accent-2);font-weight:600}
+.tile .art{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.tile .art svg{border-radius:0}
+.tile figcaption{border-color:var(--line)}
+.steps li{border-top:2px solid var(--accent)}
+.band{--band-bg:linear-gradient(120deg,#0A2373,#2F6BFF);--band-fg:#fff}
+.band h2{font-size:clamp(2rem,5vw,3.4rem)}
+.band .btn{background:#fff;color:#0A2373;border-color:#fff;box-shadow:none}
+.form-box{background:linear-gradient(180deg,#0D1731,#0A1126)}
+input,select,textarea{border-color:#35487A;background:#060C1C}
+.notice{border-radius:8px}
+footer.site{background:#030712}
+.hours dd{color:var(--muted)}
+
+@media (max-width:860px){
+  .features ul{grid-template-columns:1fr 1fr}
+  .features li{border-top:1px solid var(--line)}
+  .features li:nth-child(odd){border-left:0;padding-left:0}
+  .features li:nth-child(-n+2){border-top:0}
+}

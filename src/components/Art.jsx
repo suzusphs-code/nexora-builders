@@ -97,7 +97,40 @@ function Smile({ r }) {
   );
 }
 
-const KINDS = { blocks: Blocks, plate: Plate, room: Room, pulse: Pulse, smile: Smile };
+function Browser() {
+  return (
+    <svg viewBox="0 0 480 380" role="img">
+      <defs>
+        <radialGradient id="nx-glow" cx="50%" cy="45%" r="60%"><stop offset="0" stopColor="#2F6BFF" stopOpacity=".5" /><stop offset="1" stopColor="#2F6BFF" stopOpacity="0" /></radialGradient>
+        <linearGradient id="nx-bar" x1="0" x2="1"><stop offset="0" stopColor="#2F6BFF" /><stop offset="1" stopColor="#6FA0FF" /></linearGradient>
+      </defs>
+      <rect width="480" height="380" fill="url(#nx-glow)" />
+      <rect x="30" y="40" width="350" height="250" rx="16" fill="#0A1228" stroke="#2A4A94" strokeWidth="2" />
+      <path d="M30 76h350" stroke="#1F3366" strokeWidth="2" />
+      <circle cx="52" cy="58" r="5" fill="#2F6BFF" /><circle cx="70" cy="58" r="5" fill="#27407F" /><circle cx="88" cy="58" r="5" fill="#27407F" />
+      <rect x="120" y="49" width="190" height="18" rx="9" fill="#13203F" />
+      <rect x="54" y="100" width="170" height="16" rx="8" fill="#fff" />
+      <rect x="54" y="124" width="124" height="16" rx="8" fill="url(#nx-bar)" />
+      <rect x="54" y="154" width="196" height="8" rx="4" fill="#31416B" />
+      <rect x="54" y="170" width="150" height="8" rx="4" fill="#31416B" />
+      <rect x="54" y="194" width="92" height="30" rx="15" fill="url(#nx-bar)" />
+      <rect x="250" y="98" width="106" height="130" rx="12" fill="#112150" stroke="#2A4A94" />
+      <circle cx="303" cy="150" r="26" fill="#2F6BFF" opacity=".85" /><circle cx="303" cy="150" r="10" fill="#fff" />
+      <rect x="266" y="190" width="74" height="8" rx="4" fill="#5B8CFF" />
+      <rect x="54" y="244" width="92" height="32" rx="8" fill="#0F1F46" stroke="#1F3366" />
+      <rect x="156" y="244" width="92" height="32" rx="8" fill="#0F1F46" stroke="#1F3366" />
+      <rect x="258" y="244" width="98" height="32" rx="8" fill="#0F1F46" stroke="#1F3366" />
+      <rect x="322" y="130" width="116" height="216" rx="22" fill="#08102A" stroke="#2F6BFF" strokeWidth="2.5" />
+      <rect x="360" y="140" width="40" height="6" rx="3" fill="#1F3366" />
+      <rect x="338" y="162" width="84" height="64" rx="10" fill="url(#nx-bar)" />
+      <rect x="338" y="240" width="84" height="8" rx="4" fill="#fff" />
+      <rect x="338" y="256" width="60" height="8" rx="4" fill="#31416B" />
+      <rect x="338" y="282" width="84" height="26" rx="13" fill="#13264F" stroke="#2F6BFF" />
+    </svg>
+  );
+}
+
+const KINDS = { browser: Browser, blocks: Blocks, plate: Plate, room: Room, pulse: Pulse, smile: Smile };
 
 export default function Art({ kind = 'blocks', seed = 'x', label = '' }) {
   const K = KINDS[kind] || Blocks;

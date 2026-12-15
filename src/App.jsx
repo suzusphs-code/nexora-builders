@@ -17,6 +17,14 @@ function Page({ page }) {
   );
 }
 
+function BrandWord() {
+  const b = site.brandParts;
+  if (!b) return <>{site.name}</>;
+  return (
+    <span className="brand__word">{b[0]}<b>{b[1]}</b>{b[2]}<i className="dot" aria-hidden="true" /></span>
+  );
+}
+
 function Header() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
@@ -24,7 +32,7 @@ function Header() {
   return (
     <header className="site">
       <div className="container bar">
-        <Link to="/" className="brand">{site.name}</Link>
+        <Link to="/" className="brand" aria-label={site.name}><BrandWord />{site.brandSub && <small>{site.brandSub}</small>}</Link>
         <button
           className="menu-btn"
           aria-expanded={open}
@@ -55,12 +63,12 @@ function Footer() {
     <footer className="site">
       <div className="container footgrid">
         <div>
-          <p className="brand">{site.name}</p>
+          <p className="brand"><BrandWord /></p>
           <p className="muted">{site.footerNote}</p>
         </div>
         <div>
-          <p className="foot-h">Visit</p>
-          <p>{c.address}</p>
+          <p className="foot-h">{c.address ? 'Visit' : 'Availability'}</p>
+          {c.address && <p>{c.address}</p>}
           <p className="muted">{c.hours}</p>
         </div>
         <div>
@@ -69,9 +77,7 @@ function Footer() {
           <p><a href={`tel:${c.phone.replace(/[^+\d]/g, '')}`}>{c.phone}</a></p>
         </div>
       </div>
-      <div className="container demo-note">
-        Demo website with sample content. Names, prices and details are fictional.
-      </div>
+      <div className="container demo-note">{site.demoNote}</div>
     </footer>
   );
 }

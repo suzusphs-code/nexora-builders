@@ -1,2 +1,2 @@
-import '@fontsource-variable/bricolage-grotesque';
-import '@fontsource-variable/figtree';
+import '@fontsource-variable/outfit';
+import '@fontsource-variable/manrope';
